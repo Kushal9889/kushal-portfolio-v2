@@ -76,7 +76,7 @@
   {
    "id": 5,
    "kind": "direct",
-   "q": "What does he own as Lead Backend Engineer?",
+   "q": "What does he own as AI Solution Engineer?",
    "expect": "answer",
    "rel": {
     "est": 2,
@@ -466,7 +466,7 @@
     "avail": 2
    },
    "must": [
-    "January 2027"
+    "February 11, 2027"
    ]
   },
   {
@@ -1067,6 +1067,21 @@
    "expect": "abstain",
    "rel": {},
    "absent": "Stripe"
+  },
+  {
+   "id": 124,
+   "kind": "direct",
+   "q": "What did he change in FastMCP, and was it merged?",
+   "expect": "answer",
+   "rel": {
+    "oss": 2,
+    "proof": 1
+   },
+   "must": [
+    "5980",
+    "5978",
+    "merged"
+   ]
   }
  ]
 }

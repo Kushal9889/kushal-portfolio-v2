@@ -123,7 +123,7 @@ def test_journey(browser, label, dest, width, motion, out):
                 detail.locator('summary').first.press('Enter')
                 expect(detail).to_have_attribute('open','')
         elif label=='Recruiter':
-            expect(region).to_contain_text('Lead Backend Engineer')
+            expect(region).to_contain_text('AI Solution Engineer')
             expect(region).to_contain_text('AI Engineer')
             assert region.locator('details').count()>0, 'Missing ownership detail'
             detail=region.locator('details').first

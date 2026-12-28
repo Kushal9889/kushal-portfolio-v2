@@ -49,7 +49,7 @@ const PROVIDERS: Record<
     },
     // 2.5-flash answers 404 to new keys (2026-10-25). Picked by bench-providers:
     // fastest and the only Gemini model grounded 24/24 over two runs.
-    model: process.env.GEMINI_MODEL ?? "gemini-3.1-flash-lite",
+    model: "gemini-3.1-flash-lite",
     extra: { reasoning_effort: "none" },
   },
   openrouter: {
@@ -64,7 +64,7 @@ const PROVIDERS: Record<
     // Checked against the provider's own model list on 2026-09-16: the previous
     // default had moved behind the paid tier and answered 404, which made the
     // whole failover chain one provider deep without saying so.
-    model: process.env.OPENROUTER_MODEL ?? "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     // Both, because OpenRouter routes to more than one upstream for this model
     // and they do not agree on how reasoning is suppressed. `exclude` is
     // OpenRouter's own field; `chat_template_kwargs` is what the NVIDIA-hosted
@@ -83,7 +83,7 @@ const PROVIDERS: Record<
     // The previous default was retired by the provider and answered 410 Gone.
     // An environment without NVIDIA_MODEL set therefore degraded every answer to
     // the retrieved passage, which is the failure this default exists to avoid.
-    model: process.env.NVIDIA_MODEL ?? "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     /*
      * Reasoning off, at the source.
      *
@@ -121,7 +121,10 @@ const PROVIDERS: Record<
     get key() {
       return process.env.OPENAI_API_KEY;
     },
-    model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
+    model: "gpt-6-luna",
+    // Reasoning off, as for the other providers. It is also the only setting at
+    // which this model accepts temperature 0.
+    extra: { reasoning_effort: "none" },
   },
 };
 
@@ -150,6 +153,24 @@ const PROVIDERS: Record<
  * second fast model for the minutes NVIDIA is rate limited, and its failure is
  * a fast 429. Gemini third: slower, but no free cap. OpenRouter fails slowly.
  */
+/**
+ * Announced shutdown dates, from each provider's deprecation page, read 2026-12-28.
+ *
+ *   https://developers.openai.com/api/docs/deprecations
+ *   https://ai.google.dev/gemini-api/docs/deprecations
+ *
+ * An environment variable that still names a dead model used to beat a corrected
+ * default, so the fix shipped and the site stayed broken. A model past its date
+ * is ignored in favour of the default, and /api/health?probe=1 reports the date.
+ */
+export const SHUTDOWN: Record<string, string> = {
+  "nvidia/nemotron-3-nano-30b-a3b": "2026-09-01",
+  "nvidia/nemotron-3-nano-30b-a3b:free": "2026-12-22",
+  "gpt-4o-mini": "2027-01-14",
+  "gpt-4o-mini-2024-07-18": "2027-01-14",
+  "gemini-3.1-flash-lite": "2027-05-07",
+};
+
 const ORDER: ProviderName[] = ["nvidia", "groq", "gemini", "openrouter", "azure", "openai"];
 
 /**
@@ -164,7 +185,7 @@ const ORDER: ProviderName[] = ["nvidia", "groq", "gemini", "openrouter", "azure"
  */
 const RATES: Record<string, { in: number; out: number }> = {
   "nvidia/nemotron-3-nano-30b-a3b": { in: 0.04, out: 0.16 },
-  "gpt-4o-mini": { in: 0.15, out: 0.6 },
+  "gpt-6-luna": { in: 0.1, out: 0.5 },
 };
 
 export function listPrice(model: string, usage: { in: number; out: number }) {
@@ -223,6 +244,38 @@ function isCoolingOff(name: ProviderName) {
   return true;
 }
 
+export type Probe = { name: string; model: string; ok: boolean; ms: number; error: string | null; shutdown: string | null };
+
+/**
+ * Ask every configured provider for one word.
+ *
+ * Failover hides a dead provider: on 2026-12-28 the live site had been answering
+ * from the last of three, and nothing said so. The error is reduced to a class,
+ * because a provider's own message can quote part of the key it rejected.
+ */
+export async function probeProviders(): Promise<Probe[]> {
+  const names = ORDER.filter((n) => PROVIDERS[n].key);
+  return Promise.all(
+    names.map(async (name) => {
+      const started = Date.now();
+      let error: string | null = null;
+      try {
+        const res = await withDeadline(
+          () => build(name, false).invoke([{ role: "user", content: "Reply with the word ok." }]),
+          "probe",
+          8_000,
+        );
+        if (!String(res.content).trim()) error = "empty answer";
+      } catch (err) {
+        const status = (err as { status?: number })?.status;
+        error = status ? `HTTP ${status}` : /time|deadline/i.test(String(err)) ? "timeout" : "no response";
+      }
+      const model = modelOf(name);
+      return { name, model, ok: !error, ms: Date.now() - started, error, shutdown: SHUTDOWN[model] ?? null };
+    }),
+  );
+}
+
 /** Every configured provider, preferred first. */
 function availableProviders(): ProviderName[] {
   const preferred = process.env.LLM_PROVIDER as ProviderName | undefined;
@@ -253,7 +306,11 @@ export function modelOf(name: string): string | null;
 export function modelOf(name: string) {
   if (!(name in PROVIDERS)) return null;
   const provider = PROVIDERS[name as ProviderName];
-  return process.env[`${name.toUpperCase()}_MODEL`] ?? provider.model;
+  const chosen = process.env[`${name.toUpperCase()}_MODEL`];
+  const ends = chosen ? SHUTDOWN[chosen] : undefined;
+  // Replaced two weeks early, so the change never waits for the outage.
+  if (!chosen || (ends && Date.parse(ends) - Date.now() < 14 * 86_400_000 && name !== "azure")) return provider.model;
+  return chosen;
 }
 
 export function activeProvider(): ProviderName | null {
@@ -273,6 +330,10 @@ function build(name: ProviderName, streaming: boolean, maxTokens?: number) {
    * five times would have looked exactly like a benchmark.
    */
   const model = modelOf(name);
+  const limit = maxTokens ?? Number(process.env.AGENT_MAX_OUTPUT_TOKENS ?? MEDIUM_ANSWER_TOKENS);
+  // GPT-6 rejects `max_tokens`, and this LangChain version only renames it for
+  // the model names it already knows.
+  const gpt6 = name === "openai" && model.startsWith("gpt-6");
   const shared = {
     streaming,
     // 0, not 0.1: the same question must get the same answer (R8); 0.1 dropped a figure on one run in two.
@@ -300,7 +361,7 @@ function build(name: ProviderName, streaming: boolean, maxTokens?: number) {
      * rather than showing one.
      */
     // Per question when the caller chose a length (policy.ts answerLength); 260 is medium.
-    maxTokens: maxTokens ?? Number(process.env.AGENT_MAX_OUTPUT_TOKENS ?? MEDIUM_ANSWER_TOKENS),
+    maxTokens: gpt6 ? undefined : limit,
     // One retry only. A visitor is waiting, and a provider that failed twice is
     // better swapped than waited on.
     maxRetries: 1,
@@ -326,7 +387,7 @@ function build(name: ProviderName, streaming: boolean, maxTokens?: number) {
     streamUsage: true,
     // Vendor fields the shared client has no name for. Undefined for providers
     // that need none, which LangChain treats as absent rather than as empty.
-    modelKwargs: provider.extra,
+    modelKwargs: gpt6 ? { ...provider.extra, max_completion_tokens: limit } : provider.extra,
   };
 
   if (name === "azure") {
@@ -490,7 +551,7 @@ export async function* streamWithFailover(
       // Reported once the provider has actually produced a stream rather than
       // when it was selected, so a provider that fails on connect is never
       // credited with an answer it did not give.
-      onProvider?.(name, name === "nvidia" ? (process.env.NVIDIA_MODEL ?? PROVIDERS[name].model) : PROVIDERS[name].model);
+      onProvider?.(name, modelOf(name));
       let wrote = false;
       for await (const chunk of stream) {
         const text = typeof chunk.content === "string" ? chunk.content : "";
