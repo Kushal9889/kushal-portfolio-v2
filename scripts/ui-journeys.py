@@ -211,7 +211,7 @@ def edge_cases(browser):
     link=page.get_by_role('navigation',name='Find what you need',exact=True).get_by_role('link').filter(has_text='Recruiter').first
     link.focus();link.press('Enter');expect(page).to_have_url(ORIGIN+'/#work')
     expect(page.locator('#work')).to_be_focused()
-    sections=page.locator('details[class*="SectionRail"]')
+    sections=page.locator('details:has(> nav[aria-label="Sections on this page"])')
     expect(sections.locator('a[href="#work"]')).to_have_attribute('aria-current','location')
     sections.locator('summary').press('Enter')
     expect(sections).to_have_attribute('open','')
@@ -230,10 +230,8 @@ def edge_cases(browser):
     assert len(set(widths))==1,'Credential frame widths differ'
     colors=cards.evaluate_all('(els)=>els.map(el=>getComputedStyle(el).borderTopColor)')
     assert len(set(colors))==1,'Credential frames differ'
-    expect(page.locator('#education')).to_contain_text('classification and regression trees')
-    expect(page.locator('#approach')).not_to_contain_text('does not present himself as an ML engineer')
-    score=page.locator('#education p').filter(has_text='GRE 334/340').first
-    assert score.evaluate('(el)=>!el.closest("a")'),'GRE linked as proof'
+    expect(page.locator('#education')).to_contain_text('MET CS 664 Artificial Intelligence')
+    # Checks for the postponed corpus edit live in tests/unit.test.ts, 'portfolio study evidence' (docs/session-reconciliation.md, merge 3).
     page.get_by_text('More ways to reach him',exact=True).click()
     linkedin=page.locator('#contact a[href*="linkedin.com"]')
     # Exercise copy feedback without opening an external profile.
@@ -260,7 +258,7 @@ def edge_cases(browser):
     for label,_ in JOURNEYS:expect(palette.get_by_role('button').filter(has_text=label+':')).to_have_count(1)
     page.keyboard.press('Escape');expect(palette).to_have_count(0);expect(trigger).to_be_focused()
     page.locator('#contact').scroll_into_view_if_needed()
-    dock=page.locator('[class*="ReachDock"][data-print="hide"]')
+    dock=page.locator('[data-print="hide"]:has(> nav[aria-label="Contact"])')
     expect(dock).to_have_attribute('inert','')
     dock.locator('a').first.evaluate('(el)=>el.focus()')
     assert not dock.evaluate('(el)=>el.contains(document.activeElement)'), 'Hidden dock accepts focus'
@@ -315,7 +313,7 @@ def main():
                 context=browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce',has_touch=width<900)
                 install(context,{'questions':[]});page=context.new_page();page.goto(ORIGIN,wait_until='load')
                 page.evaluate('document.fonts.ready')
-                controls=page.locator('nav[aria-label="Find what you need"] a, a[href="#ask"], a[href$="resume.pdf"]:not([class*="source"]):not(.prose a), #ask, #agent form button, #contact-forward button, #contact a[class*="Reach-module"][class*="item"], #contact a[class*="Reach-module"][class*="primary"], nav[aria-label="Sections"] a')
+                controls=page.locator('nav[aria-label="Find what you need"] a, a[href="#ask"], a[href$="resume.pdf"]:not([class*="source"]):not(.prose a), #ask, #agent form button, #contact-forward button, #contact a[class*="_item"], #contact a[class*="_primary"], nav[aria-label="Sections"] a')
                 problems=[];checked=0
                 for control in controls.all():
                     if not control.is_visible() or control.evaluate('(el)=>!!el.closest("[inert]")'):continue
