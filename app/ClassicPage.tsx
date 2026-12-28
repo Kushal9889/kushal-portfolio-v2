@@ -654,6 +654,7 @@ export default function Page() {
             <nav className={styles.journeyActions} aria-label="Technical evidence">
               <a href="#measured">Inspect the measured evidence</a>
               <a href={profile.repo} target="_blank" rel="noreferrer">Open the source</a>
+              <a href="/policy-gate.html">Try the Rust policy gate</a>
             </nav>
           </Panel>
           <div>
