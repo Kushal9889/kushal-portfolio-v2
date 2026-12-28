@@ -110,5 +110,5 @@ CodeRabbit
 Linear
 vLLM
 Graduate Teaching Assistant
-Lead Backend Engineer
+AI Solution Engineer
 Sikich

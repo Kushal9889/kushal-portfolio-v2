@@ -254,7 +254,7 @@ describe("no javascript", () => {
     assert.match(html, /merged the fix in 57 hours/i);
     // The fact this test is about is that the date a recruiter needs is in the
     // server render and not fetched, wherever the page chooses to show it.
-    assert.match(html, /January 2027/);
+    assert.match(html, /February 11, 2027/);
     assert.match(html, /kushal7887pd@gmail\.com/);
   });
 

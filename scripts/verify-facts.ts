@@ -236,10 +236,10 @@ if (problems.length) {
  */
 const availability = profile.available ?? "";
 const month = availability.match(
-  /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/i,
+  /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:(\d{1,2}),\s+)?(\d{4})/i,
 );
 if (month) {
-  const stated = new Date(`${month[1]} 1, ${month[2]}`);
+  const stated = new Date(`${month[1]} ${month[2] ?? 1}, ${month[3]}`);
   if (stated < new Date()) {
     problems.push(
       `availability "${availability}" is in the past; update content/facts.md frontmatter`,

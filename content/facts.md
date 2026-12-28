@@ -1,7 +1,7 @@
 ---
 name: Kushal Gaddamwar
 role: AI Engineer
-current: Lead Backend Engineer (RA) at Boston University's Questrom Computational Lab, and Graduate Teaching Assistant for MET CS 664
+current: AI Solution Engineer at Boston University's Questrom Computational Lab
 tagline: I engineer the systems around LLMs. Not the prompts inside them.
 location: Boston, MA
 email: kushal7887pd@gmail.com
@@ -10,12 +10,12 @@ linkedin: https://linkedin.com/in/kushal-gaddamwar
 github: https://github.com/Kushal9889
 repo: https://github.com/Kushal9889/kushal-portfolio-v2
 site: https://kushal-portfolio-223.netlify.app
-available: January 2027, earlier for the right team
+available: February 11, 2027
 focus: Agentic orchestration · RAG retrieval · Evals and observability · Production deploys
 proof: He found a silent error-swallowing bug in LangChain's Python SDK. A maintainer merged the fix in 57 hours.
 private: Sikich, EST
-briefTerms: AI Engineer, Lead Backend Engineer, Boston University, agentic SDLC harness, Claude Code, Linear MCP, CodeRabbit review, LangChain, deepagents, Certified Professional in Agentic AI, Claude Certified Developer, NVIDIA, Anthropic
-brief: AI Engineer, now Lead Backend Engineer (RA) at Boston University's Questrom Computational Lab, where he built the agentic SDLC harness that holds Claude Code agents to the same gates as human engineers, shipped as a plugin with Linear MCP and CodeRabbit review. A LangChain maintainer merged the fix for the deepagents bug he reported in 57 hours, NVIDIA certifies him as a Certified Professional in Agentic AI, and Anthropic as a Claude Certified Developer.
+briefTerms: AI Engineer, AI Solution Engineer, Boston University, agentic SDLC harness, Claude Code, Linear MCP, CodeRabbit review, LangChain, deepagents, Certified Professional in Agentic AI, Claude Certified Developer, NVIDIA, Anthropic
+brief: AI Engineer, now AI Solution Engineer at Boston University's Questrom Computational Lab, where he built the agentic SDLC harness that holds Claude Code agents to the same gates as human engineers, shipped as a plugin with Linear MCP and CodeRabbit review. A LangChain maintainer merged the fix for the deepagents bug he reported in 57 hours, NVIDIA certifies him as a Certified Professional in Agentic AI, and Anthropic as a Claude Certified Developer.
 lastVerified: 2026-10-02
 ---
 
@@ -25,9 +25,9 @@ lastVerified: 2026-10-02
 
 **Kushal Gaddamwar builds AI agents, then makes them answer to the same rules as the engineers
 around them.** At Boston University's Questrom Computational Lab he was the AI Engineer behind a
-14-tool LangGraph agent for Sikich, and is now the Lead Backend Engineer whose harness holds Claude Code
-agents to the gates human code has to pass. He also teaches as a Graduate Teaching Assistant for
-MET CS 664 Artificial Intelligence, and finishes his M.S. in Computer Science at BU in December
+14-tool LangGraph agent for an enterprise consulting firm, and is now the AI Solution Engineer whose harness holds Claude Code
+agents to the gates human code has to pass. He was a Graduate Teaching Assistant for
+MET CS 664 Artificial Intelligence in fall 2026, and finishes his M.S. in Computer Science at BU in December
 2026. NVIDIA certifies him in agentic AI; Anthropic certifies him as a Claude developer.
 
 His working habit is reading a system until it contradicts itself. That is how a silent bug in
@@ -55,7 +55,7 @@ enough that a maintainer shipped the fix in 57 hours.
 
 Both are the same skill: reading a system closely enough to see where it contradicts itself.
 
-**Pure backend work with no AI layer.** As Lead Backend Engineer at Questrom he owns a Django REST
+**Pure backend work with no AI layer.** As AI Solution Engineer at Questrom he owns a Django REST
 and PostgreSQL backend where no model is in the loop: data-layer access control, revocable JWT,
 audit logs, and an idempotent recurrence engine. He did the same kind of work at IMG Systems and
 Growaza.
@@ -73,7 +73,7 @@ Data science and statistical modeling.
 @kind role
 @source resume
 
-Role: Lead Backend Engineer (RA). August 2026 to present. Boston, MA.
+Role: AI Solution Engineer. August 2026 to present. Boston, MA.
 
 @metric Lead | the whole backend for the EST field-service platform | resume
 @metric Recurring visits | scheduled across sites and clients; a missed job becomes a dispatch alert | resume
@@ -261,8 +261,8 @@ request body.
 @artifact Fix a maintainer wrote | merged | langchain-ai/deepagents#4925 | https://github.com/langchain-ai/deepagents/pull/4925
 @artifact Pull request he opened | open | vllm-project/vllm#56846 | https://github.com/vllm-project/vllm/pull/56846
 @artifact Issue he filed | open | modelcontextprotocol/python-sdk#3490 | https://github.com/modelcontextprotocol/python-sdk/issues/3490
-@artifact Pull request he opened | open | PrefectHQ/fastmcp#5980 | https://github.com/PrefectHQ/fastmcp/pull/5980
-@artifact Pull request he opened | open | PrefectHQ/fastmcp#5978 | https://github.com/PrefectHQ/fastmcp/pull/5978
+@artifact Pull request he opened | merged | PrefectHQ/fastmcp#5980 | https://github.com/PrefectHQ/fastmcp/pull/5980
+@artifact Pull request he opened | merged | PrefectHQ/fastmcp#5978 | https://github.com/PrefectHQ/fastmcp/pull/5978
 
 `CompositeBackend.ls("/")` and `als("/")` aggregated results at the root and discarded errors from
 the default backend, returning a successful-looking listing containing only virtual route
@@ -278,12 +278,14 @@ Filed 19 July 2026 at 15:20 UTC. Mason Daugherty, a LangChain maintainer, wrote 
 22 July at 00:45 UTC, 57 hours later, in 29 added lines across 2 files with nothing deleted. The pull
 request body reads: Credit to @Kushal9889 for reporting the issue and providing the reproduction.
 
-Four more are open and under review. In vLLM he opened pull request #56846, which makes the pythonic
+Two of his own pull requests to FastMCP are merged. #5980 forwards URL-mode elicitation through the
+proxy, and #5978 forwards sampling tools through the proxy's sampling relay. He opened both on
+21 October 2026.
+
+Two more contributions are open and under review. In vLLM he opened pull request #56846, which makes the pythonic
 tool-call parsers agree across streaming modes. On the Model Context Protocol
 Python SDK he filed issue #3490: a rejected `connect_to_server` in `ClientSessionGroup` leaves its
 transport running, because the session is established before its components are validated.
-In FastMCP he opened two pull requests on 21 October 2026: #5980 forwards URL-mode elicitation
-through the proxy, and #5978 forwards sampling tools through the proxy's sampling relay.
 
 **Fifty-seven hours from a stranger's bug report to a merged fix in a LangChain SDK.** He offered in
 the issue to write the patch himself. The maintainer wrote it instead, which is the ordinary outcome
@@ -319,11 +321,11 @@ building agents with the Model Context Protocol, and a capstone project.
 @kind education
 @source resume
 @metric 3.5 | GPA out of 4.0, M.S. in Computer Science at Boston University | resume
-@metric ~40 | graduate students in MET CS 664, where he is Teaching Assistant | resume
+@metric ~40 | graduate students in MET CS 664, where he was Teaching Assistant | resume
 
 Boston University, M.S. Computer Science, GPA 3.5 of 4.0. September 2025 to December 2026 expected.
 Boston, MA. Graduate Teaching Assistant for MET CS 664 Artificial Intelligence, about 40 graduate
-students, September 2026 to present. Coursework: Generative AI, Web Mining and Graph Analytics, Software Engineering, AI Systems, Advanced Machine Learning and Neural Networks.
+students, fall 2026. Coursework: Generative AI, Web Mining and Graph Analytics, Software Engineering, AI Systems, Advanced Machine Learning and Neural Networks.
 
 IIIT Design and Manufacturing Jabalpur, B.Tech Computer Science and Engineering. October 2020 to
 June 2024. India.
@@ -412,8 +414,8 @@ The public record behind the claims on this page, shown as badges: what he shipp
 @badge Shipped | deepagents #4925 | Fix merged in LangChain deepagents, written by a maintainer from his report | https://github.com/langchain-ai/deepagents/pull/4925 | LangChain
 @badge Shipped | vLLM #56846 | Pull request to vLLM, open | https://github.com/vllm-project/vllm/pull/56846 | vLLM
 @badge Shipped | MCP #3490 | Issue he filed in the Model Context Protocol Python SDK, open | https://github.com/modelcontextprotocol/python-sdk/issues/3490 | Model Context Protocol
-@badge Shipped | FastMCP #5980 | Pull request to FastMCP, open | https://github.com/PrefectHQ/fastmcp/pull/5980
-@badge Shipped | FastMCP #5978 | Pull request to FastMCP, open | https://github.com/PrefectHQ/fastmcp/pull/5978
+@badge Shipped | FastMCP #5980 | Pull request to FastMCP, merged | https://github.com/PrefectHQ/fastmcp/pull/5980
+@badge Shipped | FastMCP #5978 | Pull request to FastMCP, merged | https://github.com/PrefectHQ/fastmcp/pull/5978
 @badge Published | IEEE 2024 | First author, IEEE ICAICCIT 2024 | https://doi.org/10.1109/ICAICCIT64383.2024.10912101 | IEEE
 @badge Published | IGI 2024 | Co-author, IGI Global 2024 | https://github.com/Kushal9889/Cyber-Physical-Systems-and-the-Future-of-Urban-Living-Decision-Making-Challenges-and-Opportunities
 @badge Ranked | JEE All India top 1% | JEE Main 2020, 99.1 percentile, All India top 1% of 860K+ candidates | resume
@@ -423,7 +425,7 @@ The public record behind the claims on this page, shown as badges: what he shipp
 ## Availability
 @kind availability
 
-Available full-time from January 2027, earlier for the right team. Remote, hybrid or on-site anywhere
+Available full-time from February 11, 2027. Remote, hybrid or on-site anywhere
 in the United States. Based in Boston.
 
 Target roles: Agentic AI Engineer, Applied AI Engineer, LLM Engineer, AI Platform Engineer, Context

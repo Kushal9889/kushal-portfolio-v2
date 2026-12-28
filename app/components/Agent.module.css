@@ -2128,7 +2128,8 @@ button.step:hover {
 .litOpen {
   display: grid;
   place-items: center;
-  width: 28px;
+  width: var(--tap);
+  min-height: var(--tap);
   color: var(--ink-soft);
 }
 
@@ -2161,10 +2162,6 @@ button.step:hover {
 
   .agent.agent .litAsk {
     min-height: var(--tap);
-  }
-
-  .litOpen {
-    width: var(--tap);
   }
 
 }

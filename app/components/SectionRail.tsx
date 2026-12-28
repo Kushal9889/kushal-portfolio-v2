@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { followTarget } from "@/lib/follow-target";
 import styles from "./SectionRail.module.css";
 
 /**
@@ -30,6 +31,20 @@ export default function SectionRail({ items }: { items: RailItem[] }) {
   const [active, setActive] = useState<string | null>(null);
   // The hero carries its own routes, so the rail waits until the reader leaves it.
   const [atTop, setAtTop] = useState(false);
+
+  // A link followed while the page is still settling has to end at its section.
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    const arrive = (landed: boolean) => {
+      stop?.();
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      stop = target ? followTarget(target, 3000, landed) : undefined;
+    };
+    const onHash = () => arrive(false);
+    arrive(true);
+    window.addEventListener("hashchange", onHash);
+    return () => { stop?.(); window.removeEventListener("hashchange", onHash); };
+  }, []);
 
   useEffect(() => {
     const sections = items
