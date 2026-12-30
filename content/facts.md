@@ -1,7 +1,7 @@
 ---
 name: Kushal Gaddamwar
 role: AI Engineer
-current: AI Solution Engineer at Boston University's Questrom Computational Lab
+current: AI Solution Engineer at Boston University's Questrom Consulting Lab
 tagline: I engineer the systems around LLMs. Not the prompts inside them.
 location: Boston, MA
 email: kushal7887pd@gmail.com
@@ -14,8 +14,8 @@ available: February 11, 2027
 focus: Agentic orchestration · RAG retrieval · Evals and observability · Production deploys
 proof: He found a silent error-swallowing bug in LangChain's Python SDK. A maintainer merged the fix in 57 hours.
 private: Sikich, EST
-briefTerms: AI Engineer, AI Solution Engineer, Boston University, agentic SDLC harness, Claude Code, Linear MCP, CodeRabbit review, LangChain, deepagents, Certified Professional in Agentic AI, Claude Certified Developer, NVIDIA, Anthropic
-brief: AI Engineer, now AI Solution Engineer at Boston University's Questrom Computational Lab, where he built the agentic SDLC harness that holds Claude Code agents to the same gates as human engineers, shipped as a plugin with Linear MCP and CodeRabbit review. A LangChain maintainer merged the fix for the deepagents bug he reported in 57 hours, NVIDIA certifies him as a Certified Professional in Agentic AI, and Anthropic as a Claude Certified Developer.
+briefTerms: AI Engineer, AI Solution Engineer, Boston University, agent harness, Claude Code, LangChain, deepagents, Certified Professional in Agentic AI, Claude Certified Developer, NVIDIA, Anthropic
+brief: AI Engineer, now AI Solution Engineer at Boston University's Questrom Consulting Lab, where he built an agent harness for a client's Claude Code setup, with hooks that supply context and block unsafe actions. A LangChain maintainer merged the fix for the deepagents bug he reported in 57 hours, NVIDIA certifies him as a Certified Professional in Agentic AI, and Anthropic as a Claude Certified Developer.
 lastVerified: 2026-10-02
 ---
 
@@ -24,9 +24,9 @@ lastVerified: 2026-10-02
 @source resume
 
 **Kushal Gaddamwar builds AI agents, then makes them answer to the same rules as the engineers
-around them.** At Boston University's Questrom Computational Lab he was the AI Engineer behind a
-14-tool LangGraph agent for an enterprise consulting firm, and is now the AI Solution Engineer whose harness holds Claude Code
-agents to the gates human code has to pass. He was a Graduate Teaching Assistant for
+around them.** At Boston University's Questrom Consulting Lab he was the AI Engineer behind a
+14-tool LangGraph agent for an enterprise consulting firm, and is now the AI Solution Engineer who built the agent harness
+for a client's Claude Code setup. He was a Graduate Teaching Assistant for
 MET CS 664 Artificial Intelligence in fall 2026, and finishes his M.S. in Computer Science at BU in December
 2026. NVIDIA certifies him in agentic AI; Anthropic certifies him as a Claude developer.
 
@@ -69,7 +69,7 @@ Boston University, and he does not present himself as an ML engineer.
 
 Data science and statistical modeling.
 
-## Boston University, Questrom Computational Lab, backend
+## Boston University, Questrom Consulting Lab, backend
 @kind role
 @source resume
 
@@ -85,9 +85,9 @@ matters most is scheduling:** technicians make recurring visits to many sites fo
 the system has to decide who goes where and when, every time. His idempotent recurrence engine
 generates those visits, and turns the legacy system's silent missed jobs into dispatch alerts.
 
-**He also architected the agentic SDLC harness that holds Claude Code agents to the same gates as human
-engineers in a regulated client codebase:** least-privilege permissions, context-routing hooks, and
-CodeRabbit review linked to Linear through the Model Context Protocol, shipped as a plugin.
+**He also built the agent harness for the client's Claude Code setup:** hooks that supply the right
+context, block unsafe writes and git commands, and keep agents away from secrets, with deny rules and
+tests for the hooks.
 
 The backend is Django REST Framework and PostgreSQL: data-layer role-based access control, revocable
 JWT, and audit logs.
@@ -96,20 +96,20 @@ He hardened delivery: CI fails on API-contract drift from the React frontend, a 
 image promotes across Azure environments, and a re-runnable migration streams Blob records into
 PostgreSQL at constant memory.
 
-Stack: Claude Code, Model Context Protocol, Django REST Framework, PostgreSQL, Docker, Azure, React.
+Stack: Claude Code, Django REST Framework, PostgreSQL, Docker, Azure, React.
 
-## Boston University, Questrom Computational Lab
+## Boston University, Questrom Consulting Lab
 @kind role
 @source resume
 
-Role: AI Engineer (RA). May 2026 to August 2026. Boston, MA.
+Role: Research Assistant (AI Engineer). May 2026 to August 2026. Boston, MA.
 
 @metric 14 | tools on one LangGraph agent | resume
 @metric BM25 + vector | hybrid retrieval, Cohere reranked | resume
 @metric LLM-as-a-Judge | hallucination and retrieval scoring | resume
 @metric Found in prod | a deduplication race and a Docker fault, both fixed | resume
 
-@ask When is multi-agent orchestration worth the coordination cost? | Boston University, Questrom Computational Lab
+@ask When is multi-agent orchestration worth the coordination cost? | Boston University, Questrom Consulting Lab
 
 **He built a document intelligence assistant on Azure for Sikich, an enterprise consulting firm,
 owned from ingestion through deployment:** a LangGraph agent exposing 14 tools for document question

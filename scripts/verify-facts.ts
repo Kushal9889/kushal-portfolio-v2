@@ -18,7 +18,7 @@ import index from "../lib/agent/index.json";
 const REQUIRED_SECTIONS = [
   "Who he is",
   "What he is good at",
-  "Boston University, Questrom Computational Lab",
+  "Boston University, Questrom Consulting Lab",
   "IMG Systems",
   "Growaza",
   "BU Life AI",

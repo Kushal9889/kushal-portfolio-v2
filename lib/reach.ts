@@ -37,7 +37,7 @@ export const SUBJECT: Record<ReachContext, string> = {
   opensource: "The LangChain deepagents fix",
   measured: "The eval suite on your site",
   approach: "How your retrieval fusion works",
-  work: "Your work at the Questrom Computational Lab",
+  work: "Your work at the Questrom Consulting Lab",
   // Section 05 became Research and kept pointing at the projects context, so a
   // reader who had just read about the IEEE paper got a draft about an unrelated project.
   research: "Your paper on contextual bug detection",
@@ -64,7 +64,7 @@ export const OPENER: Record<ReachContext, string> = {
     "I looked at the eval suite behind the agent on your site, and the latency you publish alongside it.",
   approach:
     "I read how retrieval works on your site, including the point where the dense retriever overrules keyword rank.",
-  work: "I read about the agentic RAG platform you shipped on Azure at the Questrom Computational Lab.",
+  work: "I read about the agentic RAG platform you shipped on Azure at the Questrom Consulting Lab.",
   research: "I read your ICAICCIT paper on contextual bug detection.",
   credentials:
     "I went through your credentials, including the NVIDIA agentic AI certification.",

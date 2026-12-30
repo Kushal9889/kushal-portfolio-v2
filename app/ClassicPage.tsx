@@ -167,8 +167,8 @@ function Section({
  */
 /** The product hue each role's phrase figures take (tokens in globals.css). */
 const ROLE_TINT: Record<string, string> = {
-  "Boston University, Questrom Computational Lab": "var(--brand-azure)",
-  "Boston University, Questrom Computational Lab, backend": "var(--brand-django)",
+  "Boston University, Questrom Consulting Lab": "var(--brand-azure)",
+  "Boston University, Questrom Consulting Lab, backend": "var(--brand-django)",
   "IMG Systems": "var(--brand-docker)",
   Growaza: "var(--brand-aws)",
 };
@@ -335,8 +335,8 @@ export default function Page() {
       // Source order is the order before any answer: a role, a credential, then upstream work.
       return profileChips(
         [
-          { kind: "Lead Backend", label: "Agentic SDLC harness", href: "", ask: "What is the agentic SDLC harness he built, and how is it shipped as a plugin?", group: "role" as const, homes: ["Boston University, Questrom Computational Lab, backend"] },
-          { kind: "RA", label: "AI Engineer", href: "/kushal-gaddamwar-resume.pdf", ask: `What did he build as ${section("Boston University, Questrom Computational Lab").roleParts.title}?`, group: "role" as const, homes: ["Boston University, Questrom Computational Lab"] },
+          { kind: "AI Solution Engineer", label: "Agent harness", href: "", ask: "What does the agent harness he built do?", group: "role" as const, homes: ["Boston University, Questrom Consulting Lab, backend"] },
+          { kind: "RA", label: "AI Engineer", href: "/kushal-gaddamwar-resume.pdf", ask: `What did he build as ${section("Boston University, Questrom Consulting Lab").roleParts.title}?`, group: "role" as const, homes: ["Boston University, Questrom Consulting Lab"] },
           ...certs.filter((c) => c.pinned && c.url).map((c) => ({ kind: c.issuer, label: remainder(c.issuer, c.name), href: c.url!, image: c.image, cert: true, ask: `What does the ${c.name} certification cover, and how was it earned?`, group: "cert" as const, homes: ["Certifications"] })),
           ...wall.filter((b) => b.group === "Shipped").map((b) => ({ kind: "Open source", label: b.label, href: b.href, ask: `Tell me about ${b.label}: ${b.name}.`, group: "oss" as const, homes: homeOf(b.label) })),
           ...wall.filter((b) => b.group === "Ranked").slice(0, 1).map((b) => ({ kind: "Ranked", label: b.label, href: b.href, ask: `${b.name}: what does that rank mean?`, group: "last" as const, homes: ["Proof wall", "Achievements"] })),
@@ -348,8 +348,8 @@ export default function Page() {
 
   // Parsed once and handed to the racks, rather than each one reading the
   // corpus a second time.
-  const questrom = section("Boston University, Questrom Computational Lab");
-  const backend = section("Boston University, Questrom Computational Lab, backend");
+  const questrom = section("Boston University, Questrom Consulting Lab");
+  const backend = section("Boston University, Questrom Consulting Lab, backend");
   const img = section("IMG Systems");
   const growaza = section("Growaza");
   // Newest first. `past` is the de-emphasis flag the rail and the content

@@ -113,7 +113,7 @@ export const STATIONS: Station[] = [
   },
   {
     chapter: "work",
-    sections: ["Boston University, Questrom Computational Lab", "IMG Systems", "Growaza"],
+    sections: ["Boston University, Questrom Consulting Lab", "IMG Systems", "Growaza"],
     from: [0.55, -0.15, 0.95],
     distance: 5.6,
     fov: 50,

@@ -41,7 +41,7 @@ export async function GET(request: Request) {
   };
 
   // The same title and start date the hero opens with, read from the corpus.
-  const lead = section("Boston University, Questrom Computational Lab, backend");
+  const lead = section("Boston University, Questrom Consulting Lab, backend");
   const role = `${lead.roleParts.title}, ${lead.title.replace(/, backend$/, "")}`;
   const start = profile.available.split(",")[0];
 
