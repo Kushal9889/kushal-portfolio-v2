@@ -921,7 +921,7 @@
     "avail": 2
    },
    "must": [
-    "January"
+    "February"
    ]
   },
   {
@@ -1051,13 +1051,13 @@
   {
    "id": 121,
    "kind": "calib",
-   "q": "How much did BU Life AI cut redundant LLM calls?",
+   "q": "How many specialised agents does BU Life AI route between?",
    "expect": "answer",
    "rel": {
     "bulife": 2
    },
    "must": [
-    "70"
+    "three"
    ]
   },
   {

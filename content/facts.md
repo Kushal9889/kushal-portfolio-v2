@@ -204,13 +204,10 @@ Stack: React, Redux, MySQL, Redis, Node.js, JWT, RBAC, AWS EC2 and S3.
 @kind project
 @source https://github.com/Kushal9889/BU-Life-AI
 
-**A live multi-agent campus assistant for Boston University students, running since January
-2026:** a LangGraph supervisor classifies intent and routes to one of three specialised ReAct
+**A multi-agent campus assistant for Boston University students:** a LangGraph supervisor classifies intent and routes to one of three specialised ReAct
 agents for places, resources and events, each on its own thread so concurrent users never share
-state, retrieving over NVIDIA NV-Embed 1024-dimension vectors in pgvector fused with BM25, which
-cut redundant LLM calls 70 percent.
+state, retrieving over NVIDIA NV-Embed 1024-dimension vectors in pgvector fused with BM25.
 
-@metric -70% | redundant LLM calls | https://github.com/Kushal9889/BU-Life-AI
 @metric 3 | specialised agents, isolated state | https://github.com/Kushal9889/BU-Life-AI
 @metric 1024-dim | NV-Embed over pgvector | https://github.com/Kushal9889/BU-Life-AI
 
@@ -224,16 +221,11 @@ which causes retrieval contamination and reasoning drift over a session.
 **The decision: a LangGraph supervisor node classifies intent and routes to one of three specialised
 ReAct agents**, for places, resources, and events. Each agent owns its own LangGraph thread, so
 concurrent users never share state. The cost is orchestration complexity. What it buys is state
-isolation and a 70 percent reduction in redundant LLM calls.
+isolation.
 
 Retrieval combines BM25 lexical search with NVIDIA NV-Embed 1024-dimension vectors over pgvector,
 merged through an EnsembleRetriever. The retriever is initialised once at startup as a singleton,
 so there is no per-request re-ingestion cost.
-
-Inference runs on NVIDIA NIM, which is free, with AWS Bedrock and Claude 3 Haiku behind it as a
-paid fallback for when NIM is unavailable. Two providers, the free one first, which is the same
-failover shape the portfolio uses and for the same reason: the cheap path serves almost every
-request and the paid path exists so an outage degrades instead of failing.
 
 Stack: LangGraph, FastAPI, Next.js, TypeScript, pgvector, Neon Postgres, NVIDIA NIM, LangSmith
 
