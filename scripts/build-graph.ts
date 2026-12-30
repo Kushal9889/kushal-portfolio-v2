@@ -25,7 +25,7 @@ const KIND = (title: string) => {
 };
 
 const SHORT: Record<string, string> = {
-  "Boston University, Questrom Computational Lab": "Questrom",
+  "Boston University, Questrom Consulting Lab": "Questrom",
   "Open source, LangChain deepagents": "deepagents",
   "What he is good at": "Diagnosis",
   "What he does not do": "Scope limits",

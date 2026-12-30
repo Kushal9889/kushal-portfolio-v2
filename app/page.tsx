@@ -157,7 +157,7 @@ export default function Page() {
   // Computed once, read by both RoleHead and RoleContent, so the rail and the
   // content column render from the same object rather than each parsing the
   // corpus a second time.
-  const questrom = section("Boston University, Questrom Computational Lab");
+  const questrom = section("Boston University, Questrom Consulting Lab");
   const img = section("IMG Systems");
   const growaza = section("Growaza");
 

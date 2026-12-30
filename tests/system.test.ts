@@ -253,14 +253,14 @@ describe("no javascript", () => {
     // The strongest claim, the one that gates a reply, and the address.
     assert.match(html, /merged the fix in 57 hours/i);
     // React puts a comment node between a literal and an interpolation, so the
-    // serialised markup reads "Available <!-- -->January 2027".
-    assert.match(html, /Available (<!--.*?-->)?January 2027/i);
+    // serialised markup reads "Available <!-- -->February 11, 2027".
+    assert.match(html, /Available (<!--.*?-->)?February 11, 2027/i);
     assert.match(html, /kushal7887pd@gmail\.com/);
   });
 
   test("every role heading is in the HTML, not assembled on the client", async () => {
     const html = await (await fetch(BASE)).text();
-    for (const employer of ["Questrom Computational Lab", "IMG Systems", "Growaza"]) {
+    for (const employer of ["Questrom Consulting Lab", "IMG Systems", "Growaza"]) {
       assert.ok(html.includes(employer), `${employer} is missing from the server render`);
     }
   });
