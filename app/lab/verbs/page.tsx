@@ -19,7 +19,7 @@ export default function VerbsLabPage() {
   const { profile } = loadContent();
   const os = section("Open source, LangChain deepagents");
   const hours = os.metrics.find((m) => /hour/i.test(m.value));
-  const questrom = section("Boston University, Questrom Computational Lab");
+  const questrom = section("Boston University, Questrom Consulting Lab");
   const img = section("IMG Systems");
   const schema = img.metrics.find((m) => /schema/i.test(m.label));
   const certs = loadCertifications();

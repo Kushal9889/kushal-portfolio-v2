@@ -339,7 +339,7 @@ export default function Page() {
 
       <WorkChapter
         roles={[
-          role(section("Boston University, Questrom Computational Lab")),
+          role(section("Boston University, Questrom Consulting Lab")),
           role(section("IMG Systems")),
           role(section("Growaza")),
         ]}

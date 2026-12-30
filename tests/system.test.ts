@@ -254,13 +254,13 @@ describe("no javascript", () => {
     assert.match(html, /merged the fix in 57 hours/i);
     // The fact this test is about is that the date a recruiter needs is in the
     // server render and not fetched, wherever the page chooses to show it.
-    assert.match(html, /January 2027/);
+    assert.match(html, /February 11, 2027/);
     assert.match(html, /kushal7887pd@gmail\.com/);
   });
 
   test("every role heading is in the HTML, not assembled on the client", async () => {
     const html = await (await fetch(BASE)).text();
-    for (const employer of ["Questrom Computational Lab", "IMG Systems", "Growaza"]) {
+    for (const employer of ["Questrom Consulting Lab", "IMG Systems", "Growaza"]) {
       assert.ok(html.includes(employer), `${employer} is missing from the server render`);
     }
   });

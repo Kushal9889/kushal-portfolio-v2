@@ -1,10 +1,6 @@
+import { MONTHS, NAME } from "@/lib/start-date";
 import styles from "./Timeline.module.css";
 
-const MONTHS = [
-  "january", "february", "march", "april", "may", "june",
-  "july", "august", "september", "october", "november", "december",
-];
-const NAME = MONTHS.join("|");
 const RANGE = new RegExp(`(${NAME}) (\\d{4}) to (?:(${NAME}) (\\d{4})|present)`, "i");
 
 const month = (name: string, year: string) => Number(year) * 12 + MONTHS.indexOf(name.toLowerCase());
@@ -18,14 +14,6 @@ export function range(text: string) {
   const m = text.replace(/\s+/g, " ").match(RANGE);
   if (!m) return null;
   return { start: month(m[1], m[2]), end: m[3] ? month(m[3], m[4]) : null, text: m[0] };
-}
-
-/** "from January 2027" anywhere in a string, as the ISO date that month starts. */
-export function startOf(text: string) {
-  const m = text.replace(/\s+/g, " ").match(new RegExp(`from (${NAME}) (\\d{4})`, "i"));
-  if (!m) return null;
-  const mm = String(MONTHS.indexOf(m[1].toLowerCase()) + 1).padStart(2, "0");
-  return { label: `${m[1]} ${m[2]}`, iso: `${m[2]}-${mm}-01` };
 }
 
 export type Span = { label: string; sub?: string; when: string; href?: string; tint?: string };

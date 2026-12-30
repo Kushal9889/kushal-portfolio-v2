@@ -5,8 +5,8 @@
   "who": "Who he is",
   "good": "What he is good at",
   "not": "What he does not do",
-  "est": "Boston University, Questrom Computational Lab, backend",
-  "questrom": "Boston University, Questrom Computational Lab",
+  "est": "Boston University, Questrom Consulting Lab, backend",
+  "questrom": "Boston University, Questrom Consulting Lab",
   "img": "IMG Systems",
   "growaza": "Growaza",
   "bulife": "BU Life AI",
@@ -76,7 +76,7 @@
   {
    "id": 5,
    "kind": "direct",
-   "q": "What does he own as Lead Backend Engineer?",
+   "q": "What does he own as AI Solution Engineer?",
    "expect": "answer",
    "rel": {
     "est": 2,
@@ -101,7 +101,7 @@
   {
    "id": 7,
    "kind": "direct",
-   "q": "What is the agentic SDLC harness he architected?",
+   "q": "What does the agent harness he built do?",
    "expect": "answer",
    "rel": {
     "est": 2,
@@ -466,7 +466,7 @@
     "avail": 2
    },
    "must": [
-    "January 2027"
+    "February 11, 2027"
    ]
   },
   {
@@ -921,7 +921,7 @@
     "avail": 2
    },
    "must": [
-    "January"
+    "February"
    ]
   },
   {
@@ -1051,13 +1051,13 @@
   {
    "id": 121,
    "kind": "calib",
-   "q": "How much did BU Life AI cut redundant LLM calls?",
+   "q": "How many specialised agents does BU Life AI route between?",
    "expect": "answer",
    "rel": {
     "bulife": 2
    },
    "must": [
-    "70"
+    "three"
    ]
   },
   {
@@ -1067,6 +1067,21 @@
    "expect": "abstain",
    "rel": {},
    "absent": "Stripe"
+  },
+  {
+   "id": 124,
+   "kind": "direct",
+   "q": "What did he change in FastMCP, and was it merged?",
+   "expect": "answer",
+   "rel": {
+    "oss": 2,
+    "proof": 1
+   },
+   "must": [
+    "5980",
+    "5978",
+    "merged"
+   ]
   }
  ]
 }

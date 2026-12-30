@@ -92,7 +92,7 @@ export default function HeroStage({
   /** Questions the eval suite asks and passes, offered as the next thing to ask. */
   followups?: string[];
 }) {
-  // "AI Engineer at Boston University's Questrom Computational Lab" splits once,
+  // "AI Engineer at Boston University's Questrom Consulting Lab" splits once,
   // at the first " at ", so the place can be set in full ink beside the role.
   const atCut = current.indexOf(" at ");
   const roleHead = atCut === -1 ? current : `${current.slice(0, atCut)} at `;

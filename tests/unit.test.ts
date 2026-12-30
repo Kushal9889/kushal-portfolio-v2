@@ -1083,7 +1083,7 @@ describe("merged patch", () => {
 describe("sourceTitles", () => {
   test("folds a section into its more specific sibling, keeps distinct sections", async () => {
     const { sourceTitles } = await import("../lib/agent/retrieve");
-    const lab = "Boston University, Questrom Computational Lab";
+    const lab = "Boston University, Questrom Consulting Lab";
     assert.deepEqual(
       sourceTitles([{ title: `${lab}, backend` }, { title: lab }, { title: "IMG Systems" }, { title: "IMG Systems" }]),
       [`${lab}, backend`, "IMG Systems"],
@@ -1152,7 +1152,7 @@ describe("graph route", async () => {
   test("an entity links every section that names it, and only those", () => {
     assert.deepEqual(
       new Set(graphSections("where has he used docker")),
-      new Set(["Boston University, Questrom Computational Lab, backend", "Boston University, Questrom Computational Lab", "IMG Systems"]),
+      new Set(["Boston University, Questrom Consulting Lab, backend", "Boston University, Questrom Consulting Lab", "IMG Systems"]),
     );
   });
 });
@@ -1221,13 +1221,13 @@ describe("portfolio study evidence", () => {
   test("coursework and industry scope stay distinct, and GRE stays out of proof badges", { skip: "pending: corpus edit from v2-ux-journeys; applying it invalidates the locked blind and edge sets (docs/session-reconciliation.md, merge 3)" }, () => {
     const { profile } = loadContent();
     assert.match(profile.current, /Research Assistant/);
-    assert.match(section("Boston University, Questrom Computational Lab, backend").roleParts.title, /Research Assistant/);
-    assert.match(section("Boston University, Questrom Computational Lab").roleParts.title, /Research Assistant/);
+    assert.match(section("Boston University, Questrom Consulting Lab, backend").roleParts.title, /Research Assistant/);
+    assert.match(section("Boston University, Questrom Consulting Lab").roleParts.title, /Research Assistant/);
     assert.match(section("Education").body, /GRE total score: 334 of 340/);
     assert.match(section("Education").body, /classification and regression trees/);
     assert.doesNotMatch(section("Proof wall").body, /GRE|334/);
     assert.doesNotMatch(section("What he does not do").body, /does not present himself as an ML engineer|has no PyTorch/);
-    assert.match(section("Boston University, Questrom Computational Lab").roleParts.dates, /August 2026/);
+    assert.match(section("Boston University, Questrom Consulting Lab").roleParts.dates, /August 2026/);
   });
 });
 
@@ -1286,7 +1286,7 @@ test("health exposes configured model names without credentials or readiness pro
     process.env.GEMINI_API_KEY = "health-test-secret-never-expose";
     process.env.GEMINI_MODEL = "test-model-for-health";
     const { GET } = await import("../app/api/health/route");
-    const response = GET();
+    const response = await GET();
     const data = await response.json();
     assert.equal(response.headers.get("cache-control"), "no-store");
     assert.deepEqual(data.providers, [{ name: "gemini", model: "test-model-for-health", coolingOffFor: 0 }]);
@@ -1339,4 +1339,73 @@ test("a provider that closes without text fails over instead of answering blank"
     globalThis.fetch = realFetch;
     process.env = saved;
   }
+});
+
+/**
+ * The retired-model bug: the live agent answered only from its last provider,
+ * whose model had a shutdown date, and an environment variable could pin it there.
+ */
+describe("provider retirement", () => {
+  const withEnv = async (env: Record<string, string>, work: () => Promise<void>) => {
+    const keys = ["GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "NVIDIA_API_KEY", "AZURE_OPENAI_API_KEY", "OPENAI_API_KEY", "OPENAI_MODEL", "LLM_PROVIDER"];
+    const before = keys.map((k) => [k, process.env[k]] as const);
+    const realFetch = globalThis.fetch;
+    for (const k of keys) delete process.env[k];
+    Object.assign(process.env, env);
+    try {
+      await work();
+    } finally {
+      globalThis.fetch = realFetch;
+      for (const [k, v] of before) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+  };
+  const reply = (content: string) =>
+    Response.json({ id: "x", object: "chat.completion", created: 0, model: "m", choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content } }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } });
+
+  test("a pinned model past its shutdown date gives way to the default", async () => {
+    const { modelOf } = await import("../lib/agent/model");
+    await withEnv({ OPENAI_MODEL: "nvidia/nemotron-3-nano-30b-a3b" }, async () => assert.equal(modelOf("openai"), "gpt-6-luna"));
+    await withEnv({ OPENAI_MODEL: "gpt-6-sol" }, async () => assert.equal(modelOf("openai"), "gpt-6-sol"));
+  });
+
+  test("no default model has an announced shutdown inside 90 days", async () => {
+    const { modelOf, SHUTDOWN } = await import("../lib/agent/model");
+    for (const name of ["groq", "gemini", "openrouter", "nvidia", "openai"] as const) {
+      const ends = SHUTDOWN[modelOf(name)];
+      assert.ok(!ends || Date.parse(ends) - Date.now() > 90 * 86_400_000, `${name} ${modelOf(name)} ends ${ends}`);
+    }
+  });
+
+  test("the OpenAI request uses only fields GPT-6 accepts", async () => {
+    const { invokeWithFailover } = await import("../lib/agent/model");
+    await withEnv({ OPENAI_API_KEY: "test" }, async () => {
+      let sent: Record<string, unknown> = {};
+      globalThis.fetch = async (_url, init) => {
+        sent = JSON.parse(String(init?.body));
+        return reply("ok");
+      };
+      await invokeWithFailover([{ role: "user", content: "hi" }], Infinity, 77);
+      assert.equal(sent.model, "gpt-6-luna");
+      assert.equal(sent.reasoning_effort, "none");
+      assert.equal(sent.max_completion_tokens, 77);
+      assert.ok(!("max_tokens" in sent));
+    });
+  });
+
+  test("the probe names the dead provider and never repeats its message", async () => {
+    const { probeProviders } = await import("../lib/agent/model");
+    await withEnv({ OPENAI_API_KEY: "sk-secret", GROQ_API_KEY: "gsk-secret" }, async () => {
+      globalThis.fetch = async (url) =>
+        String(url).includes("groq") ? Response.json({ error: { message: "Incorrect API key: gsk-secret" } }, { status: 401 }) : reply("ok");
+      const probes = await probeProviders();
+      assert.deepEqual(probes.map((p) => [p.name, p.ok, p.error]), [["groq", false, "HTTP 401"], ["openai", true, null]]);
+      assert.ok(!JSON.stringify(probes).includes("secret"));
+    });
+  });
+});
+
+test("a start date with a day keeps its day", async () => {
+  const { startOf } = await import("../lib/start-date");
+  assert.deepEqual(startOf("Available full-time from February 11,\n2027."), { label: "February 11, 2027", iso: "2027-02-11" });
+  assert.deepEqual(startOf("from January 2027"), { label: "January 2027", iso: "2027-01-01" });
 });

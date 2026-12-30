@@ -1,0 +1,22 @@
+name: Agent providers
+
+# Daily, 9:00 ET in winter. Fails, and so emails the owner, when the live agent
+# is down to one model provider or uses a model with a shutdown date near.
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-providers.mjs https://kushal-portfolio-223.netlify.app

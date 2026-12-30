@@ -88,7 +88,7 @@ JWT
 RBAC
 IEEE
 Boston University
-Questrom Computational Lab
+Questrom Consulting Lab
 IMG Systems
 Growaza
 IIIT-DM Jabalpur
@@ -106,9 +106,7 @@ Google Kickstart
 # Added from the October 2026 resume.
 Claude Code
 Django REST Framework
-CodeRabbit
-Linear
 vLLM
 Graduate Teaching Assistant
-Lead Backend Engineer
+AI Solution Engineer
 Sikich

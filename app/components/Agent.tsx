@@ -1,5 +1,6 @@
 "use client";
 
+import { followTarget } from "@/lib/follow-target";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { RetrievalTrace } from "@/lib/agent/retrieve";
@@ -1287,12 +1288,7 @@ export default function Agent({
     // Pinned sections re-measure once the card is back inline and can move the target;
     // follow it while the page resizes, until the reader scrolls or 1.5 s pass.
     // ponytail: fixed window; listen to ScrollTrigger's refresh if it ever runs longer.
-    const follow = new ResizeObserver(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
-    const stop = () => follow.disconnect();
-    follow.observe(document.body);
-    window.setTimeout(stop, 1500);
-    window.addEventListener("wheel", stop, { once: true, passive: true });
-    window.addEventListener("touchstart", stop, { once: true, passive: true });
+    followTarget(target, 1500);
     // Focus travels with the reader, so the next Tab starts in that section.
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
     // After setWindow's own frame, which returns focus to the composer.

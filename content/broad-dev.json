@@ -2,9 +2,9 @@
  "note": "Dev-only broad-topic probe (2026-10-25). Tuned on; never a report set.",
  "sections": {
   "BU Life AI": "BU Life AI",
-  "Boston University, Questrom Computational Lab": "Boston University, Questrom Computational Lab",
+  "Boston University, Questrom Consulting Lab": "Boston University, Questrom Consulting Lab",
   "Skills": "Skills",
-  "Boston University, Questrom Computational Lab, backend": "Boston University, Questrom Computational Lab, backend",
+  "Boston University, Questrom Consulting Lab, backend": "Boston University, Questrom Consulting Lab, backend",
   "This site": "This site",
   "Who he is": "Who he is",
   "What he is good at": "What he is good at"
@@ -17,7 +17,7 @@
    "expect": "answer",
    "rel": {
     "BU Life AI": 2,
-    "Boston University, Questrom Computational Lab": 2,
+    "Boston University, Questrom Consulting Lab": 2,
     "Skills": 1
    }
   },
@@ -27,8 +27,8 @@
    "q": "How does he approach evals?",
    "expect": "answer",
    "rel": {
-    "Boston University, Questrom Computational Lab": 2,
-    "Boston University, Questrom Computational Lab, backend": 1,
+    "Boston University, Questrom Consulting Lab": 2,
+    "Boston University, Questrom Consulting Lab, backend": 1,
     "This site": 1
    }
   },
@@ -38,7 +38,7 @@
    "q": "How would he design a production RAG system?",
    "expect": "answer",
    "rel": {
-    "Boston University, Questrom Computational Lab": 2,
+    "Boston University, Questrom Consulting Lab": 2,
     "BU Life AI": 2,
     "Skills": 1
    }
@@ -60,9 +60,9 @@
    "q": "Tell me about his experience with agents and evaluation",
    "expect": "answer",
    "rel": {
-    "Boston University, Questrom Computational Lab": 2,
+    "Boston University, Questrom Consulting Lab": 2,
     "BU Life AI": 1,
-    "Boston University, Questrom Computational Lab, backend": 1
+    "Boston University, Questrom Consulting Lab, backend": 1
    }
   },
   {
@@ -71,7 +71,7 @@
    "q": "What is his experience with LLM evaluation?",
    "expect": "answer",
    "rel": {
-    "Boston University, Questrom Computational Lab": 2,
+    "Boston University, Questrom Consulting Lab": 2,
     "Skills": 1
    }
   },
@@ -81,7 +81,7 @@
    "q": "How has he used LangGraph?",
    "expect": "answer",
    "rel": {
-    "Boston University, Questrom Computational Lab": 2,
+    "Boston University, Questrom Consulting Lab": 2,
     "BU Life AI": 2
    }
   },
@@ -91,7 +91,7 @@
    "q": "What has he built with retrieval and reranking?",
    "expect": "answer",
    "rel": {
-    "Boston University, Questrom Computational Lab": 2,
+    "Boston University, Questrom Consulting Lab": 2,
     "BU Life AI": 2
    }
   }

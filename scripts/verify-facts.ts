@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadContent, loadCertifications, corpusHash } from "../lib/content";
@@ -18,7 +19,7 @@ import index from "../lib/agent/index.json";
 const REQUIRED_SECTIONS = [
   "Who he is",
   "What he is good at",
-  "Boston University, Questrom Computational Lab",
+  "Boston University, Questrom Consulting Lab",
   "IMG Systems",
   "Growaza",
   "BU Life AI",
@@ -35,6 +36,17 @@ const REQUIRED_SECTIONS = [
 const { profile, sections } = loadContent();
 const titles = new Set(sections.map((s) => s.title));
 const problems: string[] = [];
+
+/**
+ * The October 2026 resume carries old titles and a client name. The page links
+ * to the file, so deleting it would only trade it for a dead button. This stops
+ * a release until an approved resume replaces it.
+ */
+const RETIRED_RESUME = "cff406451ca3a5de969dcebbda02f06e2fe67b44a60cce397604b48c4d00de7e";
+const resume = readFileSync(join(process.cwd(), "public/kushal-gaddamwar-resume.pdf"));
+if (createHash("sha256").update(resume).digest("hex") === RETIRED_RESUME) {
+  problems.push("public/kushal-gaddamwar-resume.pdf is the retired October resume; replace it with the approved one");
+}
 
 for (const title of REQUIRED_SECTIONS) {
   if (!titles.has(title)) problems.push(`missing section: "${title}"`);
@@ -236,10 +248,10 @@ if (problems.length) {
  */
 const availability = profile.available ?? "";
 const month = availability.match(
-  /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})/i,
+  /(January|February|March|April|May|June|July|August|September|October|November|December)\s+(?:(\d{1,2}),\s+)?(\d{4})/i,
 );
 if (month) {
-  const stated = new Date(`${month[1]} 1, ${month[2]}`);
+  const stated = new Date(`${month[1]} ${month[2] ?? 1}, ${month[3]}`);
   if (stated < new Date()) {
     problems.push(
       `availability "${availability}" is in the past; update content/facts.md frontmatter`,
