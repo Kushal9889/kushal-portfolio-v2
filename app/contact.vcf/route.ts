@@ -31,7 +31,7 @@ export async function GET() {
     `N:${rest.join(" ")};${first};;;`,
     `FN:${profile.name}`,
     `TITLE:${profile.role}`,
-    "ORG:Boston University, Questrom Computational Lab",
+    "ORG:Boston University, Questrom Consulting Lab",
     `EMAIL;TYPE=INTERNET,PREF:${profile.email}`,
     `TEL;TYPE=CELL:${profile.phone}`,
     `URL:${profile.site}`,

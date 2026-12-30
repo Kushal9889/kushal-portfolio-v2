@@ -1,7 +1,7 @@
 ---
 name: Kushal Gaddamwar
 role: Agentic AI Engineer
-current: AI Engineer at Boston University's Questrom Computational Lab
+current: AI Solution Engineer at Boston University's Questrom Consulting Lab
 tagline: I engineer the systems around LLMs. Not the prompts inside them.
 location: Boston, MA
 email: kushal7887pd@gmail.com
@@ -10,7 +10,7 @@ linkedin: https://linkedin.com/in/kushal-gaddamwar
 github: https://github.com/Kushal9889
 repo: https://github.com/Kushal9889/kushal-portfolio-v2
 site: https://kushal-portfolio-223.netlify.app
-available: January 2027, earlier for the right team
+available: February 11, 2027
 focus: Agentic orchestration · RAG retrieval · Evals and observability · Production deploys
 proof: He found a silent error-swallowing bug in LangChain's SDK. A maintainer merged the fix in 57 hours.
 lastVerified: 2026-08-09
@@ -18,9 +18,9 @@ lastVerified: 2026-08-09
 
 ## Who he is
 
-**Kushal Gaddamwar builds agentic AI systems that run in production.** He is an AI Engineer at Boston
-University's Questrom Computational Lab and an M.S. Computer Science candidate at BU, graduating
-December 2026.
+**Kushal Gaddamwar builds agentic AI systems that run in production.** He is the AI Solution
+Engineer at Boston University's Questrom Consulting Lab and an M.S. Computer Science candidate at BU,
+graduating December 2026.
 
 The work he does is context engineering: deciding what a model sees on every inference call.
 Retrieval, memory, tool surface, evaluation. Most of the difficulty in agentic systems is not the
@@ -50,18 +50,20 @@ Data science and statistical modeling.
 Pure backend work with no AI layer. He can do it, having done it at IMG Systems and Growaza, but it
 is not what he is optimising his career for.
 
-## Boston University, Questrom Computational Lab
+## Boston University, Questrom Consulting Lab
 
-Role: AI Engineer, Graduate Researcher. May 2026 to present. Boston, MA.
+Role: Research Assistant (AI Engineer). May 2026 to August 2026. Boston, MA.
 
 @metric 14 | tools on one LangGraph agent
 @metric BM25 + vector | hybrid retrieval, Cohere reranked
 @metric LLM-as-a-Judge | hallucination and retrieval scoring
 
-@ask When is multi-agent orchestration worth the coordination cost? | Boston University, Questrom Computational Lab
+@ask When is multi-agent orchestration worth the coordination cost? | Boston University, Questrom Consulting Lab
 
 He architected a document intelligence assistant for an enterprise consulting client, on Azure,
-**owned from ingestion through deployment.**
+**owned from ingestion through deployment.** Since August 2026 he has been the lab's AI Solution
+Engineer. He leads a Django REST and PostgreSQL backend, and built the agent harness for the client's
+Claude Code setup: context hooks, guard hooks, deny rules, and tests for the hooks.
 
 The constraint: consultants needed answers grounded in a large private document corpus, where a
 wrong answer delivered confidently is worse than no answer.
@@ -147,9 +149,8 @@ Stack: React, Redux, MySQL, Redis, Node.js, JWT, RBAC, AWS EC2 and S3.
 
 ## BU Life AI
 
-A multi-agent campus assistant for Boston University students. January 2026 to present. Live.
+A multi-agent campus assistant for Boston University students.
 
-@metric -70% | redundant LLM calls
 @metric 3 | specialised agents, isolated state
 @metric 1024-dim | NV-Embed over pgvector
 
@@ -163,16 +164,11 @@ which causes retrieval contamination and reasoning drift over a session.
 **The decision: a LangGraph supervisor node classifies intent and routes to one of three specialised
 ReAct agents**, for places, resources, and events. Each agent owns its own LangGraph thread, so
 concurrent users never share state. The cost is orchestration complexity. What it buys is state
-isolation and a 70 percent reduction in redundant LLM calls.
+isolation.
 
 Retrieval combines BM25 lexical search with NVIDIA NV-Embed 1024-dimension vectors over pgvector,
 merged through an EnsembleRetriever. The retriever is initialised once at startup as a singleton,
 so there is no per-request re-ingestion cost.
-
-Inference runs on NVIDIA NIM, which is free, with AWS Bedrock and Claude 3 Haiku behind it as a
-paid fallback for when NIM is unavailable. Two providers, the free one first, which is the same
-failover shape the portfolio uses and for the same reason: the cheap path serves almost every
-request and the paid path exists so an outage degrades instead of failing.
 
 Stack: LangGraph, FastAPI, Next.js, TypeScript, pgvector, Neon Postgres, NVIDIA NIM, LangSmith
 
@@ -316,7 +312,7 @@ students, raised $12,000 from more than 25 sponsors.
 
 ## Availability
 
-Full-time from January 2027, or earlier for the right team. Open to remote, hybrid, and on-site
+Full-time from February 11, 2027. Open to remote, hybrid, and on-site
 across the United States. Based in Boston.
 
 Target roles: Agentic AI Engineer, Applied AI Engineer, LLM Engineer, AI Platform Engineer, Context

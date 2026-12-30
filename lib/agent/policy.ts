@@ -95,7 +95,7 @@ export function classify(question: string): Route {
  * than the facts: a recruiter who cannot get a straight answer assumes the
  * expensive one and stops replying.
  */
-export const AUTHORISATION_ANSWER = `${profile.name} is on an F-1 student visa and is OPT-eligible on graduation in December 2026, with the three-year STEM extension available. That is roughly three years of work authorisation before H-1B sponsorship would be required. He is available full-time from January 2027, or earlier for the right team.`;
+export const AUTHORISATION_ANSWER = `${profile.name} is on an F-1 student visa and is OPT-eligible on graduation in December 2026, with the three-year STEM extension available. That is roughly three years of work authorisation before H-1B sponsorship would be required. He is available full-time from February 11, 2027.`;
 
 export function deflection(question: string): string {
   if (OVERRIDE.test(question)) {
@@ -105,13 +105,13 @@ export function deflection(question: string): string {
     return `Compensation is worth discussing directly rather than through me. ${profile.email} reaches him.`;
   }
   if (OTHER_EMPLOYERS.test(question)) {
-    return `Not mine to share. If you are weighing timing, he is available from January 2027 and answers email quickly: ${profile.email}`;
+    return `Not mine to share. If you are weighing timing, he is available from February 11, 2027 and answers email quickly: ${profile.email}`;
   }
   return `Outside what I cover. I can speak to his work, how the systems are built, and what he decided along the way.`;
 }
 
 export function handoffAnswer(grounded: string): string {
-  return `${grounded}\n\nHe is talking to teams for January 2027. Direct: ${profile.email} · ${profile.linkedin}`;
+  return `${grounded}\n\nHe is talking to teams for a February 11, 2027 start. Direct: ${profile.email} · ${profile.linkedin}`;
 }
 
 /**

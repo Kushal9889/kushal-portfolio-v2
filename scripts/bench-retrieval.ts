@@ -21,7 +21,7 @@ import { analyze } from "../lib/agent/query";
 
 /** Question, and the section that has to come back first. */
 const CASES: [question: string, wants: string][] = [
-  ["What has he shipped on Azure?", "Boston University, Questrom Computational Lab"],
+  ["What has he shipped on Azure?", "Boston University, Questrom Consulting Lab"],
   ["Tell me about Growaza", "Growaza"],
   ["What did he do at IMG Systems?", "IMG Systems"],
   ["What certifications does he have?", "Certifications"],
@@ -29,7 +29,7 @@ const CASES: [question: string, wants: string][] = [
   ["What bug did he find in LangChain?", "Open source, LangChain deepagents"],
   ["What is he good at?", "What he is good at"],
   ["Tell me about yourself", "Who he is"],
-  ["What did he ship?", "Boston University, Questrom Computational Lab"],
+  ["What did he ship?", "Boston University, Questrom Consulting Lab"],
   ["How does the retrieval on this page work?", "How retrieval on this page works"],
   ["Does he know PyTorch?", "What he does not do"],
   // Typos, because nobody types carefully and BM25 matches exactly.

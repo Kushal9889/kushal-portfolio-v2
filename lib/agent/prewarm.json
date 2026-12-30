@@ -9,7 +9,7 @@
     },
     "total": 2436,
     "sources": [
-      "Boston University, Questrom Computational Lab",
+      "Boston University, Questrom Consulting Lab",
       "IMG Systems",
       "Growaza"
     ],
@@ -62,7 +62,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 32.9023,
           "lexicalRank": 2,
           "denseRank": 1,
@@ -241,7 +241,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 27,
@@ -419,7 +419,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 1.6988,
           "lexicalRank": 9,
           "denseRank": 36,

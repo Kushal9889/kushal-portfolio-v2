@@ -377,7 +377,7 @@ export async function* runStream(
     // routes a hiring question to `handoff` and the non-streaming graph calls
     // handoffAnswer() on it, but this path let `handoff` fall through to the
     // ordinary answer branch -- so the one line written for the reader who is
-    // actually asking about a role ("He is talking to teams for January 2027",
+    // actually asking about a role ("He is talking to teams for a February 11, 2027 start",
     // with his address) has never reached a visitor. Every visitor uses this
     // path; nothing but the eval suite uses the other one.
     const cleaned = cleanAnswer(buffer, intent === "limitation");

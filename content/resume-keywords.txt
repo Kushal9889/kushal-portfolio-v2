@@ -88,7 +88,7 @@ JWT
 RBAC
 IEEE
 Boston University
-Questrom Computational Lab
+Questrom Consulting Lab
 IMG Systems
 Growaza
 IIIT-DM Jabalpur
