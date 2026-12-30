@@ -205,7 +205,7 @@ function structuredData() {
         ],
         worksFor: {
           "@type": "Organization",
-          name: "Boston University, Questrom Computational Lab",
+          name: "Boston University, Questrom Consulting Lab",
         },
         // Generated from the corpus, not typed here. This was a hardcoded list
         // of six terms while the sections carried twenty.

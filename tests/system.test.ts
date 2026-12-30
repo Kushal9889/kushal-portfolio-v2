@@ -260,7 +260,7 @@ describe("no javascript", () => {
 
   test("every role heading is in the HTML, not assembled on the client", async () => {
     const html = await (await fetch(BASE)).text();
-    for (const employer of ["Questrom Computational Lab", "IMG Systems", "Growaza"]) {
+    for (const employer of ["Questrom Consulting Lab", "IMG Systems", "Growaza"]) {
       assert.ok(html.includes(employer), `${employer} is missing from the server render`);
     }
   });

@@ -5,8 +5,8 @@
   "who": "Who he is",
   "good": "What he is good at",
   "not": "What he does not do",
-  "est": "Boston University, Questrom Computational Lab, backend",
-  "questrom": "Boston University, Questrom Computational Lab",
+  "est": "Boston University, Questrom Consulting Lab, backend",
+  "questrom": "Boston University, Questrom Consulting Lab",
   "img": "IMG Systems",
   "growaza": "Growaza",
   "bulife": "BU Life AI",
@@ -101,7 +101,7 @@
   {
    "id": 7,
    "kind": "direct",
-   "q": "What is the agentic SDLC harness he architected?",
+   "q": "What does the agent harness he built do?",
    "expect": "answer",
    "rel": {
     "est": 2,

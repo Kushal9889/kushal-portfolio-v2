@@ -1083,7 +1083,7 @@ describe("merged patch", () => {
 describe("sourceTitles", () => {
   test("folds a section into its more specific sibling, keeps distinct sections", async () => {
     const { sourceTitles } = await import("../lib/agent/retrieve");
-    const lab = "Boston University, Questrom Computational Lab";
+    const lab = "Boston University, Questrom Consulting Lab";
     assert.deepEqual(
       sourceTitles([{ title: `${lab}, backend` }, { title: lab }, { title: "IMG Systems" }, { title: "IMG Systems" }]),
       [`${lab}, backend`, "IMG Systems"],
@@ -1152,7 +1152,7 @@ describe("graph route", async () => {
   test("an entity links every section that names it, and only those", () => {
     assert.deepEqual(
       new Set(graphSections("where has he used docker")),
-      new Set(["Boston University, Questrom Computational Lab, backend", "Boston University, Questrom Computational Lab", "IMG Systems"]),
+      new Set(["Boston University, Questrom Consulting Lab, backend", "Boston University, Questrom Consulting Lab", "IMG Systems"]),
     );
   });
 });
@@ -1221,13 +1221,13 @@ describe("portfolio study evidence", () => {
   test("coursework and industry scope stay distinct, and GRE stays out of proof badges", { skip: "pending: corpus edit from v2-ux-journeys; applying it invalidates the locked blind and edge sets (docs/session-reconciliation.md, merge 3)" }, () => {
     const { profile } = loadContent();
     assert.match(profile.current, /Research Assistant/);
-    assert.match(section("Boston University, Questrom Computational Lab, backend").roleParts.title, /Research Assistant/);
-    assert.match(section("Boston University, Questrom Computational Lab").roleParts.title, /Research Assistant/);
+    assert.match(section("Boston University, Questrom Consulting Lab, backend").roleParts.title, /Research Assistant/);
+    assert.match(section("Boston University, Questrom Consulting Lab").roleParts.title, /Research Assistant/);
     assert.match(section("Education").body, /GRE total score: 334 of 340/);
     assert.match(section("Education").body, /classification and regression trees/);
     assert.doesNotMatch(section("Proof wall").body, /GRE|334/);
     assert.doesNotMatch(section("What he does not do").body, /does not present himself as an ML engineer|has no PyTorch/);
-    assert.match(section("Boston University, Questrom Computational Lab").roleParts.dates, /August 2026/);
+    assert.match(section("Boston University, Questrom Consulting Lab").roleParts.dates, /August 2026/);
   });
 });
 

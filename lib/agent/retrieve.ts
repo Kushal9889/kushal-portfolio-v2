@@ -583,7 +583,7 @@ export function searchText(query: string): string {
 
 /**
  * The source line under an answer: one name per section. Two chunks of one
- * section ("Boston University, Questrom Computational Lab" and "..., backend")
+ * section ("Boston University, Questrom Consulting Lab" and "..., backend")
  * used to print as two near-identical chips; a title that another title
  * extends at a ", " boundary folds into the more specific one. Order kept.
  */

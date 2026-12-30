@@ -68,7 +68,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab, backend",
+          "title": "Boston University, Questrom Consulting Lab, backend",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 17,
@@ -76,7 +76,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 13,
@@ -214,7 +214,7 @@
     }
   },
   "which roles fit his experience, and what work supports that fit?": {
-    "answer": "He was an AI Engineer (RA) at Boston University, Questrom Computational Lab, where he built a document intelligence assistant on Azure for Sikich, an enterprise consulting firm, owned from ingestion through deployment: a LangGraph agent exposing 14 tools for document question answering, cross-document comparison and template-driven generation, grounded by hybrid BM25 and vector retrieval with Cohere re-ranking, guarded by PII and entity redaction, and scored for hallucination rate by LLM-as-a-Judge evaluations. He also led the entire backend for EST's field-service platform, and the part he architected that matters most is scheduling: technicians make recurring visits to many sites for many clients, so the system has to decide who goes where and when, every time.",
+    "answer": "He was an AI Engineer (RA) at Boston University, Questrom Consulting Lab, where he built a document intelligence assistant on Azure for an enterprise consulting firm, owned from ingestion through deployment: a LangGraph agent exposing 14 tools for document question answering, cross-document comparison and template-driven generation, grounded by hybrid BM25 and vector retrieval with Cohere re-ranking, guarded by PII and entity redaction, and scored for hallucination rate by LLM-as-a-Judge evaluations. He also led the entire backend for EST's field-service platform, and the part he architected that matters most is scheduling: technicians make recurring visits to many sites for many clients, so the system has to decide who goes where and when, every time.",
     "route": "answer",
     "timings": {
       "route": 4,
@@ -225,7 +225,7 @@
     "sources": [
       "Availability",
       "Growaza",
-      "Boston University, Questrom Computational Lab, backend"
+      "Boston University, Questrom Consulting Lab, backend"
     ],
     "usage": {
       "in": 2005,
@@ -248,8 +248,8 @@
       "band": "partial",
       "relevance": -6.50390625,
       "kinds": [
-        "Boston University, Questrom Computational Lab, backend",
-        "Boston University, Questrom Computational Lab",
+        "Boston University, Questrom Consulting Lab, backend",
+        "Boston University, Questrom Consulting Lab",
         "IMG Systems",
         "Growaza",
         "Availability"
@@ -294,7 +294,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab, backend",
+          "title": "Boston University, Questrom Consulting Lab, backend",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 8,
@@ -302,7 +302,7 @@
           "selected": true
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 7,
@@ -449,7 +449,7 @@
     },
     "total": 2165,
     "sources": [
-      "Boston University, Questrom Computational Lab",
+      "Boston University, Questrom Consulting Lab",
       "BU Life AI",
       "How retrieval on this page works",
       "This site"
@@ -475,11 +475,11 @@
       "band": "answer",
       "relevance": -4.53125,
       "graph": [
-        "Boston University, Questrom Computational Lab",
+        "Boston University, Questrom Consulting Lab",
         "BU Life AI"
       ],
       "kgPaths": [
-        "rag (0.80) -> Boston University, Questrom Computational Lab",
+        "rag (0.80) -> Boston University, Questrom Consulting Lab",
         "rag (0.80) -> BU Life AI"
       ],
       "confidence": {
@@ -522,7 +522,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab, backend",
+          "title": "Boston University, Questrom Consulting Lab, backend",
           "lexicalScore": 3.1122,
           "lexicalRank": 8,
           "denseRank": 29,
@@ -530,7 +530,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 4.5963,
           "lexicalRank": 2,
           "denseRank": 5,
@@ -668,7 +668,7 @@
     }
   },
   "what did he own and ship from ingestion through deployment?": {
-    "answer": "He owned and shipped a document intelligence assistant on Azure for Sikich, an enterprise consulting firm, from ingestion through deployment. - He built a LangGraph agent exposing 14 tools for document question answering, cross-document comparison, and template-driven generation. - He grounded it by hybrid BM25 and vector retrieval with Cohere re-ranking, guarded by PII and entity redaction, and scored for hallucination rate by LLM-as-a-Judge evaluations. - He ran the customer-facing side too: requirements, demos, and weekly knowledge transfer to the client. - In production he fixed a deduplication race and a Docker fault.",
+    "answer": "He owned and shipped a document intelligence assistant on Azure for an enterprise consulting firm, from ingestion through deployment. - He built a LangGraph agent exposing 14 tools for document question answering, cross-document comparison, and template-driven generation. - He grounded it by hybrid BM25 and vector retrieval with Cohere re-ranking, guarded by PII and entity redaction, and scored for hallucination rate by LLM-as-a-Judge evaluations. - He ran the customer-facing side too: requirements, demos, and weekly knowledge transfer to the client. - In production he fixed a deduplication race and a Docker fault.",
     "route": "answer",
     "timings": {
       "route": 0,
@@ -677,7 +677,7 @@
     },
     "total": 2008,
     "sources": [
-      "Boston University, Questrom Computational Lab",
+      "Boston University, Questrom Consulting Lab",
       "IMG Systems"
     ],
     "usage": {
@@ -696,14 +696,14 @@
       "band": "answer",
       "relevance": -2.669921875,
       "graph": [
-        "Boston University, Questrom Computational Lab, backend",
+        "Boston University, Questrom Consulting Lab, backend",
         "IMG Systems",
-        "Boston University, Questrom Computational Lab"
+        "Boston University, Questrom Consulting Lab"
       ],
       "kgPaths": [
-        "backend and mlops (0.71) -> fastapi -> Boston University, Questrom Computational Lab, backend",
+        "backend and mlops (0.71) -> fastapi -> Boston University, Questrom Consulting Lab, backend",
         "backend and mlops (0.71) -> django rest framework -> IMG Systems",
-        "backend and mlops (0.71) -> fastapi -> Boston University, Questrom Computational Lab"
+        "backend and mlops (0.71) -> fastapi -> Boston University, Questrom Consulting Lab"
       ],
       "confidence": {
         "tier": 3,
@@ -745,7 +745,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab, backend",
+          "title": "Boston University, Questrom Consulting Lab, backend",
           "lexicalScore": 1.8636,
           "lexicalRank": 13,
           "denseRank": 3,
@@ -753,7 +753,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 8.2289,
           "lexicalRank": 1,
           "denseRank": 5,
@@ -962,7 +962,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab, backend",
+          "title": "Boston University, Questrom Consulting Lab, backend",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 3,
@@ -970,7 +970,7 @@
           "selected": false
         },
         {
-          "title": "Boston University, Questrom Computational Lab",
+          "title": "Boston University, Questrom Consulting Lab",
           "lexicalScore": 0,
           "lexicalRank": null,
           "denseRank": 7,
